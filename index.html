@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webentwicklung & Webdesign – Laurens Steger</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #6c63ff;
+      --accent-dark: #4f48cc;
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --surface2: #1e1e1e;
+      --text: #f0f0f0;
+      --muted: #888;
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #222;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: -0.3px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108,99,255,0.15) 0%, transparent 70%);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(108,99,255,0.15);
+      border: 1px solid rgba(108,99,255,0.35);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 2.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 0 30px rgba(108,99,255,0.35);
+    }
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 0 45px rgba(108,99,255,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      margin-left: 1rem;
+      box-shadow: none;
+    }
+    .btn-outline:hover { background: rgba(108,99,255,0.1); transform: translateY(-2px); }
+
+    /* SECTION BASE */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 3.5rem;
+      font-size: 1rem;
+    }
+
+    /* LEISTUNGEN */
+    #leistungen { background: var(--surface); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface2);
+      border: 1px solid #2a2a2a;
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color .25s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* VORTEILE */
+    #vorteile {}
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .perk {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .perk-dot {
+      width: 36px; height: 36px;
+      background: rgba(108,99,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .perk h4 { font-size: 1rem; font-weight: 700; }
+    .perk p { color: var(--muted); font-size: 0.88rem; }
+
+    /* KONTAKT */
+    #kontakt { background: var(--surface); }
+    .contact-box {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--surface2);
+      border: 1px solid #2a2a2a;
+      border-radius: var(--radius);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .contact-box h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid #2a2a2a;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: border-color .2s, background .2s;
+    }
+    .contact-link:hover { border-color: var(--accent); background: rgba(108,99,255,0.07); }
+    .contact-link .icon { font-size: 1.2rem; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #1a1a1a;
+    }
+    footer span { color: var(--accent); }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .btn-outline { margin-left: 0; margin-top: 0.75rem; }
+      .hero .btns { display: flex; flex-direction: column; align-items: center; }
+      .contact-box { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Laurens Steger</div>
+    <div class="nav-links">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#vorteile">Vorteile</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a href="#kontakt" class="btn" style="padding:.6rem 1.4rem;font-size:.88rem;">Anfragen</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Freier Webentwickler &amp; Designer</div>
+    <h1>Websites, die<br><span>wirklich überzeugen.</span></h1>
+    <p>Ich erstelle moderne, schnelle und professionelle Websites für Unternehmen und Organisationen jeder Größe – von der Idee bis zum fertigen Auftritt.</p>
+    <div class="btns">
+      <a href="#kontakt" class="btn">Jetzt Anfragen</a>
+      <a href="#leistungen" class="btn btn-outline">Leistungen ansehen</a>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen">
+    <div class="container">
+      <p class="section-label reveal">Was ich anbiete</p>
+      <h2 class="section-title reveal">Meine Leistungen</h2>
+      <p class="section-sub reveal">Von der einfachen Visitenkarte im Netz bis zur komplexen Unternehmenswebsite – ich begleite dich von Anfang bis Ende.</p>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-icon">🎨</div>
+          <h3>Webdesign</h3>
+          <p>Individuelle, ansprechende Designs, die zu deiner Marke passen und Besucher sofort überzeugen.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">⚡</div>
+          <h3>Webentwicklung</h3>
+          <p>Technisch sauber umgesetzte Websites – schnell, responsiv und auf allen Geräten perfekt dargestellt.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🏢</div>
+          <h3>Business-Websites</h3>
+          <p>Professionelle Auftritte für Unternehmen, Kanzleien, Arztpraxen, Restaurants und mehr.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🌐</div>
+          <h3>Websites für NGOs</h3>
+          <p>Vereine, Verbände und gemeinnützige Organisationen erhalten einen modernen Online-Auftritt.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">📱</div>
+          <h3>Mobile First</h3>
+          <p>Jede Website wird konsequent für Smartphones optimiert – weil die meisten Besucher mobil sind.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🔧</div>
+          <h3>Wartung & Support</h3>
+          <p>Auch nach dem Launch bin ich für dich da – Updates, Anpassungen und technischer Support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VORTEILE -->
+  <section id="vorteile">
+    <div class="container">
+      <p class="section-label reveal">Warum ich?</p>
+      <h2 class="section-title reveal">Deine Vorteile</h2>
+      <p class="section-sub reveal">Als freier Entwickler bekommst du direkten Kontakt, faire Preise und volle Aufmerksamkeit – ohne Agentur-Overhead.</p>
+      <div class="perks">
+        <div class="perk reveal">
+          <div class="perk-dot">✅</div>
+          <h4>Direkter Ansprechpartner</h4>
+          <p>Kein Mittelmann – du kommunizierst immer direkt mit mir.</p>
+        </div>
+        <div class="perk reveal">
+          <div class="perk-dot">💰</div>
+          <h4>Faire Preise</h4>
+          <p>Transparente Preisgestaltung ohne versteckte Kosten.</p>
+        </div>
+        <div class="perk reveal">
+          <div class="perk-dot">🚀</div>
+          <h4>Schnelle Umsetzung</h4>
+          <p>Kurze Wege, schnelle Kommunikation, zügige Lieferung.</p>
+        </div>
+        <div class="perk reveal">
+          <div class="perk-dot">🎯</div>
+          <h4>Maßgeschneidert</h4>
+          <p>Keine Templates – jede Website wird individuell für dich gestaltet.</p>
+        </div>
+        <div class="perk reveal">
+          <div class="perk-dot">📈</div>
+          <h4>SEO-Grundlagen inklusive</h4>
+          <p>Deine Website wird so gebaut, dass Google sie findet.</p>
+        </div>
+        <div class="perk reveal">
+          <div class="perk-dot">🔒</div>
+          <h4>Zuverlässigkeit</h4>
+          <p>Termine werden eingehalten – pünktliche Lieferung ist selbstverständlich.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="container">
+      <p class="section-label reveal">Bereit loszulegen?</p>
+      <h2 class="section-title reveal">Kontakt aufnehmen</h2>
+      <p class="section-sub reveal">Erzähl mir von deinem Projekt – ich melde mich so schnell wie möglich bei dir.</p>
+      <div class="contact-box reveal">
+        <h3>Laurens Steger</h3>
+        <p>Webentwicklung &amp; Webdesign · Freiberuflich</p>
+        <div class="contact-links">
+          <a href="mailto:laurenssteger20@gmail.com" class="contact-link">
+            <span class="icon">✉️</span>
+            laurenssteger20@gmail.com
+          </a>
+          <a href="tel:+4368120821993" class="contact-link">
+            <span class="icon">📞</span>
+            +43 681 20821993
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>Laurens Steger</span> – Webentwicklung &amp; Webdesign. Alle Rechte vorbehalten.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
